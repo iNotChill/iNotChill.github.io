@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="'JetBrains Mono', ui-monospace, monospace">
+  <defs>
+    <linearGradient id="glow" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1280" height="720" fill="#0d1322"/>
+  <circle cx="1050" cy="140" r="420" fill="url(#glow)"/>
+  <circle cx="180" cy="620" r="380" fill="url(#glow)"/>
+
+  <!-- Título -->
+  <text x="70" y="92" fill="#22d3ee" font-size="26">&gt;_ SQL Server · Modelo relacional</text>
+  <text x="70" y="128" fill="#7d8ba1" font-size="17">Inventario &amp; Reportes — normalizado a 3FN</text>
+
+  <!-- Líneas de relación -->
+  <g stroke="#2d3a52" stroke-width="2.5" fill="none">
+    <path d="M 400 300 H 490"/>
+    <path d="M 810 300 H 900"/>
+    <path d="M 650 400 V 470"/>
+  </g>
+  <g fill="#22d3ee" font-size="15">
+    <text x="418" y="290">1 ─ N</text>
+    <text x="828" y="290">N ─ 1</text>
+    <text x="665" y="445">FK</text>
+  </g>
+
+  <!-- Tabla: PRODUCTO -->
+  <g>
+    <rect x="150" y="210" width="250" height="180" rx="12" fill="#151d2e" stroke="#22d3ee" stroke-width="1.5"/>
+    <rect x="150" y="210" width="250" height="44" rx="12" fill="#1b2942"/>
+    <rect x="150" y="238" width="250" height="16" fill="#1b2942"/>
+    <text x="172" y="239" fill="#f1f5f9" font-size="18" font-weight="bold">PRODUCTO</text>
+    <g fill="#cbd5e1" font-size="15">
+      <text x="172" y="286"><tspan fill="#22d3ee">PK</tspan> id_producto</text>
+      <text x="172" y="316">nombre</text>
+      <text x="172" y="346">precio_unitario</text>
+      <text x="172" y="376"><tspan fill="#7d8ba1">FK</tspan> id_categoria</text>
+    </g>
+  </g>
+
+  <!-- Tabla: INVENTARIO -->
+  <g>
+    <rect x="490" y="210" width="320" height="180" rx="12" fill="#151d2e" stroke="#22d3ee" stroke-width="1.5"/>
+    <rect x="490" y="210" width="320" height="44" rx="12" fill="#1b2942"/>
+    <rect x="490" y="238" width="320" height="16" fill="#1b2942"/>
+    <text x="512" y="239" fill="#f1f5f9" font-size="18" font-weight="bold">INVENTARIO</text>
+    <g fill="#cbd5e1" font-size="15">
+      <text x="512" y="286"><tspan fill="#22d3ee">PK</tspan> id_movimiento</text>
+      <text x="512" y="316"><tspan fill="#7d8ba1">FK</tspan> id_producto · id_almacen</text>
+      <text x="512" y="346">tipo_movimiento · cantidad</text>
+      <text x="512" y="376">fecha_registro</text>
+    </g>
+  </g>
+
+  <!-- Tabla: ALMACEN -->
+  <g>
+    <rect x="900" y="210" width="240" height="150" rx="12" fill="#151d2e" stroke="#2d3a52" stroke-width="1.5"/>
+    <rect x="900" y="210" width="240" height="44" rx="12" fill="#1b2942"/>
+    <rect x="900" y="238" width="240" height="16" fill="#1b2942"/>
+    <text x="922" y="239" fill="#f1f5f9" font-size="18" font-weight="bold">ALMACEN</text>
+    <g fill="#cbd5e1" font-size="15">
+      <text x="922" y="286"><tspan fill="#22d3ee">PK</tspan> id_almacen</text>
+      <text x="922" y="316">nombre · ubicacion</text>
+      <text x="922" y="346">capacidad</text>
+    </g>
+  </g>
+
+  <!-- Consulta SQL -->
+  <g>
+    <rect x="330" y="470" width="640" height="180" rx="12" fill="#0a0e17" stroke="#2d3a52" stroke-width="1.5"/>
+    <circle cx="358" cy="498" r="6" fill="#ef4444"/>
+    <circle cx="380" cy="498" r="6" fill="#f59e0b"/>
+    <circle cx="402" cy="498" r="6" fill="#22c55e"/>
+    <g font-size="15.5">
+      <text x="358" y="540" fill="#c084fc">SELECT <tspan fill="#cbd5e1">p.nombre, SUM(i.cantidad) AS stock</tspan></text>
+      <text x="358" y="568" fill="#c084fc">FROM <tspan fill="#cbd5e1">Inventario i</tspan></text>
+      <text x="358" y="596" fill="#c084fc">JOIN <tspan fill="#cbd5e1">Producto p ON p.id_producto = i.id_producto</tspan></text>
+      <text x="358" y="624" fill="#c084fc">GROUP BY <tspan fill="#cbd5e1">p.nombre</tspan> <tspan fill="#7d8ba1">-- reporte de stock</tspan></text>
+    </g>
+  </g>
+</svg>

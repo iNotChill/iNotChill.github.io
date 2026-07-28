@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio de Omar Rodrigo — Estudiante de Ingeniería de Sistemas de Información y análisis de datos">
+  <title>Omar Rodrigo — Portafolio</title>
+
+  <!-- Open Graph: tarjeta al compartir en LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Omar Rodrigo — Portafolio">
+  <meta property="og:description" content="Estudiante de Ingeniería de Sistemas de Información (UPC) orientado al análisis de datos. Proyectos, habilidades y certificaciones.">
+  <meta property="og:url" content="https://inotchill.github.io/">
+  <meta property="og:image" content="https://inotchill.github.io/img/og-cover.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <nav class="navbar-inner container">
+      <a href="#inicio" class="logo">&lt;<span class="accent">OR</span>/&gt;</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+        <li><a href="#habilidades" data-i18n="nav.skills">Habilidades</a></li>
+        <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+        <li><a href="#certificaciones" data-i18n="nav.certs">Certificaciones</a></li>
+        <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" aria-label="Cambiar idioma">
+          <span class="lang-option active" data-lang="es">ES</span>
+          <span class="lang-divider">/</span>
+          <span class="lang-option" data-lang="en">EN</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio">
+      <div class="container hero-inner">
+        <p class="hero-greeting mono" data-i18n="hero.greeting">Hola, mi nombre es</p>
+        <h1 class="hero-name">Omar Rodrigo</h1>
+        <h2 class="hero-role" data-i18n="hero.role">Ingeniería de Sistemas · Análisis de Datos</h2>
+        <p class="hero-description" data-i18n="hero.description">
+          Estudiante de 7.º ciclo de Ingeniería de Sistemas de Información en la UPC.
+          Me apasionan los datos, la tecnología y la música: me gusta convertir
+          información en decisiones y las ideas en soluciones reales.
+        </p>
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary" data-i18n="hero.cta">Ver proyectos</a>
+          <a href="cv/CV_Omar_Rodrigo.pdf" class="btn btn-outline" data-i18n="hero.cv" download>Descargar CV</a>
+        </div>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== SOBRE MÍ ===== -->
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <span class="section-number mono">01.</span>
+          <span data-i18n="about.title">Sobre mí</span>
+        </h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p data-i18n="about.p1">
+              Soy Omar Alonzo Rodrigo Calderón, estudiante de Ingeniería de Sistemas de
+              Información en la Universidad Peruana de Ciencias Aplicadas (UPC), actualmente
+              en 7.º ciclo. La curiosidad por entender cómo funcionan las cosas me llevó a la
+              programación, y en el camino descubrí que lo que más disfruto es trabajar con
+              datos: modelarlos, consultarlos y convertirlos en información útil para tomar
+              mejores decisiones.
+            </p>
+            <p data-i18n="about.p2">
+              Me interesa especialmente el análisis de datos aplicado al sector financiero,
+              la banca digital y las fintech. Hoy estoy fortaleciendo mis habilidades en SQL,
+              Python y Power BI, y busco una práctica preprofesional donde pueda aportar
+              soluciones tecnológicas de valor y seguir creciendo profesionalmente. Y cuando
+              no estoy frente al código, seguramente me encuentres con la música.
+            </p>
+          </div>
+          <div class="about-photo reveal">
+            <div class="photo-frame">
+              <!-- Si la foto no existe todavía, se muestra el recuadro de abajo -->
+              <img src="img/foto_carnet.jpeg" alt="Omar Rodrigo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+              <div class="photo-placeholder" style="display: none;">
+                <span class="mono" data-i18n="about.photo">[ Tu foto acá ]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HABILIDADES ===== -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <span class="section-number mono">02.</span>
+          <span data-i18n="skills.title">Habilidades</span>
+        </h2>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3 data-i18n="skills.data">Análisis de Datos</h3>
+            <ul class="skill-list mono">
+              <li>SQL · SQL Server</li>
+              <li>Python</li>
+              <li>Power BI</li>
+              <li>MongoDB</li>
+              <li>Excel</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3 data-i18n="skills.web">Desarrollo Web</h3>
+            <ul class="skill-list mono">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Angular</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3 data-i18n="skills.tools">Herramientas</h3>
+            <ul class="skill-list mono">
+              <li>Git / GitHub</li>
+              <li>Figma</li>
+              <li>SQL Server Management Studio</li>
+              <li>Microsoft Office</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROYECTOS ===== -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <span class="section-number mono">03.</span>
+          <span data-i18n="projects.title">Proyectos</span>
+        </h2>
+        <div class="projects-grid">
+
+          <article class="project-card reveal">
+            <div class="project-image">
+              <img src="img/aurahealth.jpg" alt="AuraHealth — página de inicio">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">AuraHealth</h3>
+              <p class="project-description" data-i18n="projects.p1desc">
+                Plataforma web de salud preventiva con recordatorios personalizados de
+                vacunas, citas médicas y medicación. Desarrollé el frontend y la lógica de
+                recordatorios según el perfil de cada usuario, trabajando en equipo con
+                metodología ágil.
+              </p>
+              <ul class="project-tags mono">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Figma</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://ihcnovatech.github.io/AuraHealth" target="_blank" rel="noopener" data-i18n="projects.demo">Demo</a>
+                <a href="https://github.com/JoCF04/AuraHealth-App-Web" target="_blank" rel="noopener" data-i18n="projects.code">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-image">
+              <img src="img/proyecto-bd.svg" alt="Modelo relacional del sistema de gestión de base de datos">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="projects.p2title">Sistema de Gestión de Base de Datos</h3>
+              <p class="project-description" data-i18n="projects.p2desc">
+                Diseño e implementación de una base de datos relacional para gestión de
+                inventario y reportes: modelado entidad-relación, normalización hasta 3FN
+                y consultas complejas con JOINs, subconsultas y procedimientos almacenados.
+              </p>
+              <ul class="project-tags mono">
+                <li>SQL Server</li>
+                <li>T-SQL</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-image">
+              <img src="img/og-cover.jpg" alt="Portafolio web personal — portada">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="projects.p3title">Portafolio Web Personal</h3>
+              <p class="project-description" data-i18n="projects.p3desc">
+                Este mismo sitio: portafolio bilingüe (ES/EN) construido desde cero sin
+                frameworks, con diseño responsive, animaciones al hacer scroll y modo
+                de traducción dinámica con JavaScript puro.
+              </p>
+              <ul class="project-tags mono">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/iNotChill/iNotChill.github.io" target="_blank" rel="noopener" data-i18n="projects.code">Código</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CERTIFICACIONES E IDIOMAS ===== -->
+    <section class="section" id="certificaciones">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <span class="section-number mono">04.</span>
+          <span data-i18n="certs.title">Certificaciones</span>
+        </h2>
+        <div class="skills-grid">
+          <div class="skill-card cert-card reveal">
+            <h3>Google Analytics</h3>
+            <p class="cert-meta mono" data-i18n="certs.ga.meta">Google · Junio 2026</p>
+            <a class="cert-link" href="certs/google-analytics.jpg" target="_blank" rel="noopener" data-i18n="certs.view">Ver credencial →</a>
+          </div>
+          <div class="skill-card cert-card reveal">
+            <h3>AWS Academy Cloud Foundations</h3>
+            <p class="cert-meta mono" data-i18n="certs.aws.meta">AWS Academy · 2026</p>
+            <a class="cert-link" href="certs/aws-cloud-foundations.jpg" target="_blank" rel="noopener" data-i18n="certs.view">Ver credencial →</a>
+          </div>
+          <div class="skill-card cert-card reveal">
+            <h3>Scrum Fundamentals Certified</h3>
+            <p class="cert-meta mono" data-i18n="certs.scrum.meta">SCRUMstudy · Abril 2024</p>
+            <a class="cert-link" href="certs/scrum-fundamentals.pdf" target="_blank" rel="noopener" data-i18n="certs.view">Ver credencial →</a>
+          </div>
+          <div class="skill-card cert-card reveal">
+            <h3 data-i18n="certs.langs">Idiomas</h3>
+            <ul class="skill-list mono">
+              <li data-i18n="certs.lang.es">Español — Nativo</li>
+              <li data-i18n="certs.lang.en">Inglés — Intermedio B2</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section class="section section-contact" id="contacto">
+      <div class="container contact-inner reveal">
+        <h2 class="section-title section-title-center">
+          <span class="section-number mono">05.</span>
+          <span data-i18n="contact.title">Contacto</span>
+        </h2>
+        <p class="contact-text" data-i18n="contact.text">
+          ¿Tienes un proyecto en mente o quieres que trabajemos juntos?
+          Escríbeme y te respondo lo antes posible.
+        </p>
+        <a href="mailto:agustinen3@gmail.com" class="btn btn-primary btn-lg" data-i18n="contact.cta">Envíame un email</a>
+        <div class="socials">
+          <a href="https://github.com/iNotChill" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/omar-alonzo-rodrigo-calderon-b128032a8" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p class="mono"><span data-i18n="footer.text">Diseñado y construido por</span> Omar Rodrigo · 2026</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
