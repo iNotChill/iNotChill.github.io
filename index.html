@@ -18,15 +18,45 @@
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Marca que hay JS: sin esto el contenido se muestra sin animaciones -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+
+  <!-- ===== CAPAS DE FONDO ===== -->
+  <div class="bg-layers" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <canvas id="particles"></canvas>
+    <div class="bg-vignette"></div>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ===== NAVBAR ===== -->
   <header class="navbar" id="navbar">
     <nav class="navbar-inner container">
-      <a href="#inicio" class="logo">&lt;<span class="accent">OR</span>/&gt;</a>
+      <a href="#inicio" class="logo" aria-label="Omar Rodrigo — ir al inicio">
+        <svg class="logo-hex" viewBox="0 0 44 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="55%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+          <path class="logo-hex-path" d="M22 2 40.5 12.7v21.6L22 45 3.5 34.3V12.7z"
+            fill="rgba(34,211,238,0.06)" stroke="url(#logoGrad)" stroke-width="1.8" stroke-linejoin="round"/>
+          <text x="22" y="28.5" text-anchor="middle" class="logo-initials">OR</text>
+        </svg>
+        <span class="logo-word">Omar<span class="logo-accent">Rodrigo</span></span>
+      </a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#inicio" data-i18n="nav.home">Inicio</a></li>
@@ -43,7 +73,7 @@
           <span class="lang-divider">/</span>
           <span class="lang-option" data-lang="en">EN</span>
         </button>
-        <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -54,28 +84,80 @@
     <!-- ===== HERO ===== -->
     <section class="hero" id="inicio">
       <div class="container hero-inner">
+        <span class="status-badge">
+          <span class="status-dot"></span>
+          <span data-i18n="hero.badge">Disponible para prácticas preprofesionales</span>
+        </span>
+
         <p class="hero-greeting mono" data-i18n="hero.greeting">Hola, mi nombre es</p>
-        <h1 class="hero-name">Omar Rodrigo</h1>
-        <h2 class="hero-role" data-i18n="hero.role">Ingeniería de Sistemas · Análisis de Datos</h2>
+
+        <h1 class="hero-name">
+          <span class="hero-name-text">Omar Rodrigo</span>
+        </h1>
+
+        <h2 class="hero-role">
+          <span class="hero-role-prefix mono">&gt;</span>
+          <span id="typedRole" class="typed">Análisis de Datos</span><span class="type-caret" aria-hidden="true"></span>
+        </h2>
+
         <p class="hero-description" data-i18n="hero.description">
           Estudiante de 7.º ciclo de Ingeniería de Sistemas de Información en la UPC.
           Me apasionan los datos, la tecnología y la música: me gusta convertir
           información en decisiones y las ideas en soluciones reales.
         </p>
+
         <div class="hero-actions">
           <a href="#proyectos" class="btn btn-primary" data-i18n="hero.cta">Ver proyectos</a>
-          <a href="cv/CV_Omar_Rodrigo.pdf" class="btn btn-outline" data-i18n="hero.cv" download>Descargar CV</a>
+          <a href="cv/CV_Omar_Rodrigo.pdf" class="btn btn-ghost" data-i18n="hero.cv" download>Descargar CV</a>
         </div>
+
+        <ul class="hero-stats">
+          <li class="stat">
+            <span class="stat-value">7.º</span>
+            <span class="stat-label" data-i18n="stats.cycle">Ciclo · UPC</span>
+          </li>
+          <li class="stat">
+            <span class="stat-value">3</span>
+            <span class="stat-label" data-i18n="stats.projects">Proyectos</span>
+          </li>
+          <li class="stat">
+            <span class="stat-value">3</span>
+            <span class="stat-label" data-i18n="stats.certs">Certificaciones</span>
+          </li>
+          <li class="stat">
+            <span class="stat-value">B2</span>
+            <span class="stat-label" data-i18n="stats.english">Inglés</span>
+          </li>
+        </ul>
       </div>
-      <div class="hero-glow" aria-hidden="true"></div>
+
+      <a href="#sobre-mi" class="scroll-cue" aria-label="Bajar">
+        <span class="scroll-cue-line"></span>
+        <span class="mono" data-i18n="hero.scroll">scroll</span>
+      </a>
     </section>
+
+    <!-- ===== MARQUESINA DE TECNOLOGÍAS ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>SQL</span><i>◆</i><span>Python</span><i>◆</i><span>Power BI</span><i>◆</i>
+        <span>JavaScript</span><i>◆</i><span>Angular</span><i>◆</i><span>HTML</span><i>◆</i>
+        <span>CSS</span><i>◆</i><span>MongoDB</span><i>◆</i><span>Figma</span><i>◆</i>
+        <span>Git</span><i>◆</i><span>Excel</span><i>◆</i><span>AWS</span><i>◆</i>
+        <span>SQL</span><i>◆</i><span>Python</span><i>◆</i><span>Power BI</span><i>◆</i>
+        <span>JavaScript</span><i>◆</i><span>Angular</span><i>◆</i><span>HTML</span><i>◆</i>
+        <span>CSS</span><i>◆</i><span>MongoDB</span><i>◆</i><span>Figma</span><i>◆</i>
+        <span>Git</span><i>◆</i><span>Excel</span><i>◆</i><span>AWS</span><i>◆</i>
+      </div>
+    </div>
 
     <!-- ===== SOBRE MÍ ===== -->
     <section class="section" id="sobre-mi">
       <div class="container">
         <h2 class="section-title reveal">
-          <span class="section-number mono">01.</span>
-          <span data-i18n="about.title">Sobre mí</span>
+          <span class="section-number mono">01</span>
+          <span class="section-title-text" data-i18n="about.title">Sobre mí</span>
+          <span class="section-line"></span>
         </h2>
         <div class="about-grid">
           <div class="about-text reveal">
@@ -94,15 +176,23 @@
               soluciones tecnológicas de valor y seguir creciendo profesionalmente. Y cuando
               no estoy frente al código, seguramente me encuentres con la música.
             </p>
+            <ul class="about-facts mono">
+              <li><span class="fact-key">location</span><span class="fact-val">Lima, Perú</span></li>
+              <li><span class="fact-key">focus</span><span class="fact-val" data-i18n="about.focus">Datos · Banca digital · Fintech</span></li>
+              <li><span class="fact-key">status</span><span class="fact-val" data-i18n="about.status">Buscando prácticas</span></li>
+            </ul>
           </div>
+
           <div class="about-photo reveal">
             <div class="photo-frame">
-              <!-- Si la foto no existe todavía, se muestra el recuadro de abajo -->
+              <span class="photo-corner tl"></span><span class="photo-corner tr"></span>
+              <span class="photo-corner bl"></span><span class="photo-corner br"></span>
               <img src="img/foto_carnet.jpeg" alt="Omar Rodrigo"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                onerror="this.style.display='none'; this.parentElement.querySelector('.photo-placeholder').style.display='flex'">
               <div class="photo-placeholder" style="display: none;">
                 <span class="mono" data-i18n="about.photo">[ Tu foto acá ]</span>
               </div>
+              <span class="photo-scan" aria-hidden="true"></span>
             </div>
           </div>
         </div>
@@ -113,38 +203,52 @@
     <section class="section" id="habilidades">
       <div class="container">
         <h2 class="section-title reveal">
-          <span class="section-number mono">02.</span>
-          <span data-i18n="skills.title">Habilidades</span>
+          <span class="section-number mono">02</span>
+          <span class="section-title-text" data-i18n="skills.title">Habilidades</span>
+          <span class="section-line"></span>
         </h2>
+
         <div class="skills-grid">
-          <div class="skill-card reveal">
+          <article class="glass-card skill-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
+                <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>
+              </svg>
+            </div>
             <h3 data-i18n="skills.data">Análisis de Datos</h3>
-            <ul class="skill-list mono">
-              <li>SQL · SQL Server</li>
-              <li>Python</li>
-              <li>Power BI</li>
-              <li>MongoDB</li>
-              <li>Excel</li>
+            <ul class="chip-list mono">
+              <li>SQL</li><li>SQL Server</li><li>Python</li>
+              <li>Power BI</li><li>MongoDB</li><li>Excel</li>
             </ul>
-          </div>
-          <div class="skill-card reveal">
+          </article>
+
+          <article class="glass-card skill-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/><line x1="13.5" y1="4.5" x2="10.5" y2="19.5"/>
+              </svg>
+            </div>
             <h3 data-i18n="skills.web">Desarrollo Web</h3>
-            <ul class="skill-list mono">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-              <li>Angular</li>
+            <ul class="chip-list mono">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Angular</li>
             </ul>
-          </div>
-          <div class="skill-card reveal">
+          </article>
+
+          <article class="glass-card skill-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a5 5 0 0 0 6.6 6.6l-7.5 7.5a2.8 2.8 0 0 1-4-4z"/><circle cx="17.5" cy="6.5" r="3.5"/>
+              </svg>
+            </div>
             <h3 data-i18n="skills.tools">Herramientas</h3>
-            <ul class="skill-list mono">
-              <li>Git / GitHub</li>
-              <li>Figma</li>
-              <li>SQL Server Management Studio</li>
-              <li>Microsoft Office</li>
+            <ul class="chip-list mono">
+              <li>Git / GitHub</li><li>Figma</li><li>SSMS</li><li>MS Office</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -153,14 +257,18 @@
     <section class="section" id="proyectos">
       <div class="container">
         <h2 class="section-title reveal">
-          <span class="section-number mono">03.</span>
-          <span data-i18n="projects.title">Proyectos</span>
+          <span class="section-number mono">03</span>
+          <span class="section-title-text" data-i18n="projects.title">Proyectos</span>
+          <span class="section-line"></span>
         </h2>
+
         <div class="projects-grid">
 
-          <article class="project-card reveal">
+          <article class="glass-card project-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
             <div class="project-image">
               <img src="img/aurahealth.jpg" alt="AuraHealth — página de inicio">
+              <span class="project-scanline" aria-hidden="true"></span>
             </div>
             <div class="project-body">
               <h3 class="project-title">AuraHealth</h3>
@@ -170,22 +278,27 @@
                 recordatorios según el perfil de cada usuario, trabajando en equipo con
                 metodología ágil.
               </p>
-              <ul class="project-tags mono">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Figma</li>
+              <ul class="chip-list mono">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Figma</li>
               </ul>
               <div class="project-links">
-                <a href="https://ihcnovatech.github.io/AuraHealth" target="_blank" rel="noopener" data-i18n="projects.demo">Demo</a>
-                <a href="https://github.com/JoCF04/AuraHealth-App-Web" target="_blank" rel="noopener" data-i18n="projects.code">Código</a>
+                <a href="https://ihcnovatech.github.io/AuraHealth" target="_blank" rel="noopener">
+                  <span data-i18n="projects.demo">Demo</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+                <a href="https://github.com/JoCF04/AuraHealth-App-Web" target="_blank" rel="noopener">
+                  <span data-i18n="projects.code">Código</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </a>
               </div>
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="glass-card project-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
             <div class="project-image">
               <img src="img/proyecto-bd.svg" alt="Modelo relacional del sistema de gestión de base de datos">
+              <span class="project-scanline" aria-hidden="true"></span>
             </div>
             <div class="project-body">
               <h3 class="project-title" data-i18n="projects.p2title">Sistema de Gestión de Base de Datos</h3>
@@ -194,16 +307,17 @@
                 inventario y reportes: modelado entidad-relación, normalización hasta 3FN
                 y consultas complejas con JOINs, subconsultas y procedimientos almacenados.
               </p>
-              <ul class="project-tags mono">
-                <li>SQL Server</li>
-                <li>T-SQL</li>
+              <ul class="chip-list mono">
+                <li>SQL Server</li><li>T-SQL</li>
               </ul>
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="glass-card project-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
             <div class="project-image">
               <img src="img/og-cover.jpg" alt="Portafolio web personal — portada">
+              <span class="project-scanline" aria-hidden="true"></span>
             </div>
             <div class="project-body">
               <h3 class="project-title" data-i18n="projects.p3title">Portafolio Web Personal</h3>
@@ -212,13 +326,14 @@
                 frameworks, con diseño responsive, animaciones al hacer scroll y modo
                 de traducción dinámica con JavaScript puro.
               </p>
-              <ul class="project-tags mono">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
+              <ul class="chip-list mono">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
               </ul>
               <div class="project-links">
-                <a href="https://github.com/iNotChill/iNotChill.github.io" target="_blank" rel="noopener" data-i18n="projects.code">Código</a>
+                <a href="https://github.com/iNotChill/iNotChill.github.io" target="_blank" rel="noopener">
+                  <span data-i18n="projects.code">Código</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </a>
               </div>
             </div>
           </article>
@@ -231,32 +346,51 @@
     <section class="section" id="certificaciones">
       <div class="container">
         <h2 class="section-title reveal">
-          <span class="section-number mono">04.</span>
-          <span data-i18n="certs.title">Certificaciones</span>
+          <span class="section-number mono">04</span>
+          <span class="section-title-text" data-i18n="certs.title">Certificaciones</span>
+          <span class="section-line"></span>
         </h2>
-        <div class="skills-grid">
-          <div class="skill-card cert-card reveal">
+
+        <div class="certs-grid">
+          <article class="glass-card cert-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
+            <span class="cert-badge mono">GA4</span>
             <h3>Google Analytics</h3>
             <p class="cert-meta mono" data-i18n="certs.ga.meta">Google · Junio 2026</p>
             <a class="cert-link" href="certs/google-analytics.jpg" target="_blank" rel="noopener" data-i18n="certs.view">Ver credencial →</a>
-          </div>
-          <div class="skill-card cert-card reveal">
-            <h3>AWS Academy Cloud Foundations</h3>
+          </article>
+
+          <article class="glass-card cert-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
+            <span class="cert-badge mono">AWS</span>
+            <h3>AWS Cloud Foundations</h3>
             <p class="cert-meta mono" data-i18n="certs.aws.meta">AWS Academy · 2026</p>
             <a class="cert-link" href="certs/aws-cloud-foundations.jpg" target="_blank" rel="noopener" data-i18n="certs.view">Ver credencial →</a>
-          </div>
-          <div class="skill-card cert-card reveal">
+          </article>
+
+          <article class="glass-card cert-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
+            <span class="cert-badge mono">SCRUM</span>
             <h3>Scrum Fundamentals Certified</h3>
             <p class="cert-meta mono" data-i18n="certs.scrum.meta">SCRUMstudy · Abril 2024</p>
             <a class="cert-link" href="certs/scrum-fundamentals.pdf" target="_blank" rel="noopener" data-i18n="certs.view">Ver credencial →</a>
-          </div>
-          <div class="skill-card cert-card reveal">
+          </article>
+
+          <article class="glass-card cert-card reveal" data-tilt>
+            <span class="card-glow" aria-hidden="true"></span>
+            <span class="cert-badge mono">LANG</span>
             <h3 data-i18n="certs.langs">Idiomas</h3>
-            <ul class="skill-list mono">
-              <li data-i18n="certs.lang.es">Español — Nativo</li>
-              <li data-i18n="certs.lang.en">Inglés — Intermedio B2</li>
+            <ul class="lang-list">
+              <li>
+                <span class="lang-name" data-i18n="certs.lang.es">Español — Nativo</span>
+                <span class="lang-bar"><span class="lang-fill" style="--level: 100%"></span></span>
+              </li>
+              <li>
+                <span class="lang-name" data-i18n="certs.lang.en">Inglés — Intermedio B2</span>
+                <span class="lang-bar"><span class="lang-fill" style="--level: 70%"></span></span>
+              </li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -264,21 +398,24 @@
     <!-- ===== CONTACTO ===== -->
     <section class="section section-contact" id="contacto">
       <div class="container contact-inner reveal">
-        <h2 class="section-title section-title-center">
-          <span class="section-number mono">05.</span>
-          <span data-i18n="contact.title">Contacto</span>
-        </h2>
+        <span class="section-number mono contact-number">05</span>
+        <h2 class="contact-title" data-i18n="contact.title">Contacto</h2>
         <p class="contact-text" data-i18n="contact.text">
           ¿Tienes un proyecto en mente o quieres que trabajemos juntos?
           Escríbeme y te respondo lo antes posible.
         </p>
         <a href="mailto:agustinen3@gmail.com" class="btn btn-primary btn-lg" data-i18n="contact.cta">Envíame un email</a>
+        <p class="contact-mail mono">agustinen3@gmail.com</p>
+
         <div class="socials">
           <a href="https://github.com/iNotChill" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           </a>
           <a href="https://www.linkedin.com/in/omar-alonzo-rodrigo-calderon-b128032a8" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+          <a href="mailto:agustinen3@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2.5 6 12 13 21.5 6"/></svg>
           </a>
         </div>
       </div>
@@ -287,7 +424,10 @@
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <p class="mono"><span data-i18n="footer.text">Diseñado y construido por</span> Omar Rodrigo · 2026</p>
+    <div class="container footer-inner">
+      <p class="mono"><span data-i18n="footer.text">Diseñado y construido por</span> <span class="footer-name">Omar Rodrigo</span> · 2026</p>
+      <a href="#inicio" class="footer-top mono" data-i18n="footer.top">volver arriba ↑</a>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>
