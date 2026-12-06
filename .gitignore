@@ -5,3 +5,7 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Respaldos y fuentes locales de diseño
+.backup-diseno-v1/
+.diseno-imagenes/
